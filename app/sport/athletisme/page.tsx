@@ -28,7 +28,7 @@ export default function AthletismePage() {
       <div className="info-card">
         <h3>Présentation</h3>
         <p>Découvrez la section Athlétisme de KABSA.</p>
-        <VideoSlot />
+        <VideoSlot youtubeId="XuctH0IOcXw" vertical title="Saut en hauteur" />
       </div>
       <div className="info-card">
         <h3>Entraînements</h3>

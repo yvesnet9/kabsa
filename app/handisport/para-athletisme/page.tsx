@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import Link from "next/link";
 import BackButton from "@/components/BackButton";
 import DisciplineTabs from "@/components/DisciplineTabs";
+import VideoSlot from "@/components/VideoSlot";
 
 export default function ParaAthletismePage() {
   useEffect(() => {
@@ -27,7 +28,7 @@ export default function ParaAthletismePage() {
       <div className="info-card">
         <h3>Matériels</h3>
         <p>Lames de course, fauteuils et sièges de lancer.</p>
-        <div className="video-slot">Vidéo à venir</div>
+        <VideoSlot youtubeId="5UJMFpvYW5g" vertical title="Course — jeune espoir" />
       </div>
       <div className="info-card">
         <h3>Entraînements</h3>
