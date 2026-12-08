@@ -62,13 +62,16 @@ export default function Footer() {
           <div id="adhesion">
             <h4>Devenir membre particulier</h4>
             <div className="join">
+              <p style={{ marginTop: 0, marginBottom: 10 }}>
+                <strong>Période d&apos;essai de deux semaines pour chaque membre</strong>
+              </p>
               <div className="price">
-                175 € <span>/ adhésion</span>
+                25 € <span>/ Cotisation mensuelle</span>
               </div>
               <p>
-                50 € inscription · 100 € fonds de solidarité · 25 € cotisation mensuelle. Paiement
-                possible en plusieurs mensualités.
+                <strong>50 € inscription · 100 € fonds de solidarité.</strong>
               </p>
+              <p>Paiement possible en plusieurs mensualités.</p>
               <Link href="/contact">Nous rejoindre</Link>
             </div>
           </div>

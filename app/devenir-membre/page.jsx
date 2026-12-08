@@ -25,11 +25,14 @@ export default function DevenirMembrePage() {
       <div className="wrap">
         <h2>Devenir membre</h2>
         <div className="info-card">
-          <h3>175 € / adhésion</h3>
           <p>
-            50 € inscription · 100 € fonds de solidarité · 25 € cotisation mensuelle. Paiement
-            possible en plusieurs mensualités.
+            <strong>Période d&apos;essai de deux semaines pour chaque membre</strong>
           </p>
+          <h3>25 € / Cotisation mensuelle</h3>
+          <p>
+            <strong>50 € inscription · 100 € fonds de solidarité.</strong>
+          </p>
+          <p>Paiement possible en plusieurs mensualités.</p>
         </div>
         <Link href="/contact" className="info-cta">
           Nous contacter
