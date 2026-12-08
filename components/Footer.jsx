@@ -53,6 +53,7 @@ export default function Footer() {
             <ul>
               <li className="row"><p><Link href="/qui-sommes-nous">Qui sommes-nous</Link></p></li>
               <li className="row"><p><Link href="/services">Nos services</Link></p></li>
+              <li className="row"><p><Link href="/infrastructures">Nos infrastructures</Link></p></li>
               <li className="row"><p><Link href="/handisport">Handisport</Link></p></li>
               <li className="row"><p><Link href="/recherche-joueur">Recherche d&apos;un joueur</Link></p></li>
               <li className="row"><p><Link href="/formation">Formation</Link></p></li>
