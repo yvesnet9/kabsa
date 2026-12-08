@@ -27,7 +27,57 @@ const services = [
   { label: "Formation", icon: "✎", href: "/formation" },
 ];
 
-const videos = ["Séance d'entraînement", "Match amical", "Préparation physique", "Handisport"];
+// Galerie « Vidéos à la une » : le 1er élément est le média affiché par défaut.
+const featuredMedia = [
+  {
+    id: "vestiaire-video",
+    type: "video",
+    src: "/videos/accueil-vestiaire.mp4",
+    thumb: "/images/accueil/accueil-vestiaire-solo.jpg",
+    title: "Vestiaire (vidéo)",
+    kind: "Vidéo",
+  },
+  {
+    id: "youtube-accueil",
+    type: "youtube",
+    src: "https://www.youtube.com/embed/8Xo9uGofPJ4",
+    thumb: "https://i.ytimg.com/vi/8Xo9uGofPJ4/hqdefault.jpg",
+    title: "Vidéo à la une KABSA",
+    kind: "Vidéo YouTube",
+  },
+  { id: "vestiaire-groupe", type: "image", src: "/images/accueil/vestiaire-groupe.jpg", title: "Vestiaire — groupe", kind: "Photo" },
+  { id: "vestiaire-solo", type: "image", src: "/images/accueil/accueil-vestiaire-solo.jpg", title: "Vestiaire", kind: "Photo" },
+  { id: "match-dribble", type: "image", src: "/images/accueil/match-dribble.jpg", title: "Match — dribble", kind: "Photo" },
+  { id: "match-course", type: "image", src: "/images/accueil/match-course.jpg", title: "Match — course", kind: "Photo" },
+  { id: "match-vert-blanc", type: "image", src: "/images/accueil/match-vert-blanc.jpg", title: "Match", kind: "Photo" },
+];
+
+const fillStyle = { width: "100%", height: "100%", display: "block", objectFit: "contain", background: "#000" };
+
+// Écran principal : par défaut, la vidéo du vestiaire en autoplay muet + boucle ;
+// après un clic sur une vignette, le média choisi (vidéo avec contrôles, embed YouTube ou photo).
+function FeaturedScreen({ item, chosen }) {
+  if (item.type === "youtube") {
+    return (
+      <iframe
+        key={item.id}
+        src={`${item.src}?autoplay=1`}
+        title={item.title}
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowFullScreen
+      />
+    );
+  }
+  if (item.type === "video") {
+    return chosen ? (
+      <video key={`${item.id}-chosen`} src={item.src} poster={item.thumb} autoPlay controls playsInline style={fillStyle} />
+    ) : (
+      <video key={item.id} src={item.src} poster={item.thumb} autoPlay muted loop playsInline style={fillStyle} />
+    );
+  }
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img key={item.id} src={item.src} alt={item.title} style={fillStyle} />;
+}
 
 function LikeButton() {
   const [count, setCount] = useState(null);
@@ -304,6 +354,10 @@ function VideoForm() {
 }
 
 export default function KabsaHome() {
+  const [activeId, setActiveId] = useState(featuredMedia[0].id);
+  const [mediaChosen, setMediaChosen] = useState(false);
+  const activeMedia = featuredMedia.find((m) => m.id === activeId) ?? featuredMedia[0];
+
   useEffect(() => {
     const io = new IntersectionObserver(
       (entries) => {
@@ -351,12 +405,7 @@ export default function KabsaHome() {
               professionnelle.
             </p>
             <div className="featured featured--video">
-              <iframe
-                src="https://www.youtube.com/embed/8Xo9uGofPJ4"
-                title="Vidéo à la une KABSA"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-              />
+              <FeaturedScreen item={activeMedia} chosen={mediaChosen} />
             </div>
             <h3>Partagez votre vidéo avec KABSA</h3>
             <p>
@@ -369,17 +418,49 @@ export default function KabsaHome() {
 
           <div className="vlist">
             <div className="col-label">Vidéos à la une</div>
-            {videos.map((title) => (
-              <div className="vitem" key={title}>
-                <div className="vthumb">
-                  <PlayIcon />
-                </div>
-                <div>
-                  <div className="vt">{title}</div>
-                  <div className="vs">À venir</div>
-                </div>
-              </div>
-            ))}
+            {featuredMedia.map((m) => {
+              const isActive = m.id === activeMedia.id;
+              return (
+                <button
+                  type="button"
+                  className="vitem"
+                  key={m.id}
+                  aria-pressed={isActive}
+                  onClick={() => {
+                    setActiveId(m.id);
+                    setMediaChosen(true);
+                  }}
+                  style={{
+                    font: "inherit",
+                    textAlign: "left",
+                    width: "100%",
+                    ...(isActive && {
+                      background: "rgba(255,255,255,.15)",
+                      borderColor: "var(--orange-600)",
+                    }),
+                  }}
+                >
+                  <div className="vthumb" style={{ position: "relative", overflow: "hidden" }}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={m.thumb || m.src}
+                      alt=""
+                      loading="lazy"
+                      style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
+                    />
+                    {m.type !== "image" && (
+                      <span style={{ position: "relative", display: "flex" }}>
+                        <PlayIcon />
+                      </span>
+                    )}
+                  </div>
+                  <div>
+                    <div className="vt">{m.title}</div>
+                    <div className="vs">{m.kind}</div>
+                  </div>
+                </button>
+              );
+            })}
           </div>
         </div>
       </section>
