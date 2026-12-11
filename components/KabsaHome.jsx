@@ -23,7 +23,7 @@ const services = [
   { label: "Remise à niveau", icon: "↑", href: "/services" },
   { label: "Adhésion Institutions & Fédérations", icon: "🤝", href: "#institutions" },
   { label: "Missions sportives", icon: "🌍", href: "/services" },
-  { label: "Nos infrastructures & nos formateurs", icon: "🏟️", href: "/services" },
+  { label: "Nos infrastructures & nos formateurs", icon: "🏟️", href: "/infrastructures" },
   { label: "Formation", icon: "✎", href: "/formation" },
 ];
 
