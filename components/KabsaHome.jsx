@@ -250,6 +250,7 @@ const MAX_VIDEO_BYTES = 20 * 1024 * 1024;
 function VideoForm() {
   const [f, setF] = useState({ nom: "", email: "", video: "", message: "" });
   const [file, setFile] = useState(null);
+  const [consent, setConsent] = useState(false);
   const [fieldError, setFieldError] = useState("");
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
@@ -274,6 +275,7 @@ function VideoForm() {
   const submit = async (e) => {
     e.preventDefault();
     setFieldError("");
+    if (!consent) return;
     if (!f.nom.trim() || !f.email.trim()) return;
     if (!file && !f.video.trim()) {
       setFieldError("Ajoutez un fichier vidéo ou un lien vers votre vidéo.");
@@ -314,7 +316,30 @@ function VideoForm() {
 
   return (
     <form className="recruit-form" onSubmit={submit}>
-      <button type="submit" className="info-cta" disabled={sending}>
+      <label
+        style={{ display: "flex", gap: 10, alignItems: "flex-start", fontSize: ".85rem", lineHeight: 1.45, cursor: "pointer" }}
+      >
+        <input
+          type="checkbox"
+          checked={consent}
+          onChange={(e) => setConsent(e.target.checked)}
+          required
+          style={{ marginTop: 3, flex: "0 0 auto", width: 18, height: 18, cursor: "pointer" }}
+        />
+        <span>
+          J&apos;autorise KA Bruxelles Sport Académie (KABSA) à publier cette vidéo sur son site
+          internet et ses supports de communication. Je certifie être en droit de la partager et
+          avoir recueilli l&apos;accord des personnes qui y apparaissent — et, pour les mineurs,
+          celui de leurs parents ou représentants légaux. Cette case cochée vaut signature et
+          accord. <span className="req">*</span>
+        </span>
+      </label>
+      <button
+        type="submit"
+        className="info-cta"
+        disabled={sending || !consent}
+        style={!consent ? { opacity: 0.5, cursor: "not-allowed" } : undefined}
+      >
         {sending ? "Envoi en cours…" : "Envoyer ma vidéo"}
       </button>
       <div className="rf-grid">
