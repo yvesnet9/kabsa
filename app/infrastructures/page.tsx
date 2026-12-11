@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import BackButton from "@/components/BackButton";
+import VideoSlot from "@/components/VideoSlot";
 
 export default function InfrastructuresPage() {
   useEffect(() => {
@@ -26,7 +27,7 @@ export default function InfrastructuresPage() {
         <BackButton />
         <h2>Nos infrastructures et celles de nos partenaires</h2>
 
-        <div className="disc-tabs">
+        <div className="disc-layout">
           <div className="disc-main">
             <p className="lede">
               KABSA s&apos;appuie sur ses propres espaces et sur un réseau d&apos;infrastructures
@@ -142,6 +143,32 @@ export default function InfrastructuresPage() {
               </li>
             </ul>
           </div>
+          <aside className="disc-media">
+            <div className="info-card">
+              <h3>🏀 Salle Omnisports</h3>
+              <VideoSlot />
+            </div>
+            <div className="info-card">
+              <h3>⚽ Terrain Externe de Football</h3>
+              <VideoSlot />
+            </div>
+            <div className="info-card">
+              <h3>🏊 Piscine Olympique</h3>
+              <VideoSlot />
+            </div>
+            <div className="info-card">
+              <h3>🏋️ Salle de Préparation Physique</h3>
+              <VideoSlot />
+            </div>
+            <div className="info-card">
+              <h3>🚿 Vestiaires &amp; Sanitaires Adaptés</h3>
+              <VideoSlot />
+            </div>
+            <div className="info-card">
+              <h3>🤝 Accueil du Public &amp; Espaces de Vie</h3>
+              <VideoSlot />
+            </div>
+          </aside>
         </div>
       </div>
     </section>

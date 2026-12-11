@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { INSTITUTION_MAILTO } from "./constants";
 
 export default function Footer() {
   return (
@@ -83,7 +82,7 @@ export default function Footer() {
                 Fédérations, institutions et clubs : rejoignez KABSA via une convention de
                 collaboration et accédez à nos services à tarif préférentiel.
               </p>
-              <a href={INSTITUTION_MAILTO}>Faire une demande d&apos;adhésion</a>
+              <Link href="/institutions">Faire une demande d&apos;adhésion</Link>
             </div>
           </div>
         </div>
