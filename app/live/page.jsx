@@ -1,35 +1,42 @@
 "use client";
 
-import { useEffect } from "react";
-import Link from "next/link";
+import { MediaList, MediaScreen, useMediaGallery } from "@/components/MediaGallery";
+
+// Écran principal tant qu'aucun live n'est en cours.
+// Pour diffuser un live : { id: "live-en-cours", type: "youtube", src: "https://www.youtube.com/embed/ID", title: "…" }
+const currentLive = {
+  id: "aucun-live",
+  type: "placeholder",
+  title: "Aucun live en cours pour le moment",
+  text: "Prochain live à venir",
+};
+
+// Lives précédents : remplacer chaque placeholder par { type: "youtube", src, thumb, title, kind }
+// quand les liens seront fournis.
+const previousLives = [1, 2, 3, 4].map((n) => ({
+  id: `live-${n}`,
+  type: "placeholder",
+  title: `Live ${n} — Titre · date`,
+  text: "Rediffusion à venir",
+  kind: "Rediffusion à venir",
+}));
 
 export default function LivePage() {
-  useEffect(() => {
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("in");
-            io.unobserve(e.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-    document.querySelectorAll(".kabsa .reveal").forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
+  const gallery = useMediaGallery(previousLives, currentLive);
 
   return (
-    <section className="info-block reveal" id="live">
-      <div className="wrap">
-        <h2>Live</h2>
-        <div className="info-card">
-          <p>Contenu à venir</p>
+    <section className="hero" id="live">
+      <div className="wrap min-[901px]:grid-cols-[1fr_260px]!">
+        <div className="center">
+          <h1>🔴 Live KABSA</h1>
+          <p className="lead">
+            Suivez en direct les matchs, événements et temps forts de KABSA — et retrouvez ici les
+            rediffusions de nos lives précédents.
+          </p>
+          <MediaScreen gallery={gallery} />
         </div>
-        <Link href="/contact" className="info-cta">
-          Nous contacter
-        </Link>
+
+        <MediaList gallery={gallery} label="Lives précédents" />
       </div>
     </section>
   );
