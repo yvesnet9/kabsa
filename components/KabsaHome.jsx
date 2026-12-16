@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { MediaList, MediaScreen, useMediaGallery } from "./MediaGallery";
 import PreinscriptionNotice from "./PreinscriptionNotice";
 
 const STAR =
@@ -9,12 +10,6 @@ const STAR =
 const Star = () => (
   <svg viewBox="-11 -11 22 22">
     <path d={STAR} fill="currentColor" />
-  </svg>
-);
-
-const PlayIcon = () => (
-  <svg viewBox="0 0 24 24" fill="#fff">
-    <path d="M8 5v14l11-7z" />
   </svg>
 );
 
@@ -52,33 +47,6 @@ const featuredMedia = [
   { id: "match-course", type: "image", src: "/images/accueil/match-course.jpg", title: "Match — course", kind: "Photo" },
   { id: "match-vert-blanc", type: "image", src: "/images/accueil/match-vert-blanc.jpg", title: "Match", kind: "Photo" },
 ];
-
-const fillStyle = { width: "100%", height: "100%", display: "block", objectFit: "contain", background: "#000" };
-
-// Écran principal : par défaut, la vidéo du vestiaire en autoplay muet + boucle ;
-// après un clic sur une vignette, le média choisi (vidéo avec contrôles, embed YouTube ou photo).
-function FeaturedScreen({ item, chosen }) {
-  if (item.type === "youtube") {
-    return (
-      <iframe
-        key={item.id}
-        src={`${item.src}?autoplay=1`}
-        title={item.title}
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowFullScreen
-      />
-    );
-  }
-  if (item.type === "video") {
-    return chosen ? (
-      <video key={`${item.id}-chosen`} src={item.src} poster={item.thumb} autoPlay controls playsInline style={fillStyle} />
-    ) : (
-      <video key={item.id} src={item.src} poster={item.thumb} autoPlay muted loop playsInline style={fillStyle} />
-    );
-  }
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img key={item.id} src={item.src} alt={item.title} style={fillStyle} />;
-}
 
 function LikeButton() {
   const [count, setCount] = useState(null);
@@ -380,9 +348,7 @@ function VideoForm() {
 }
 
 export default function KabsaHome() {
-  const [activeId, setActiveId] = useState(featuredMedia[0].id);
-  const [mediaChosen, setMediaChosen] = useState(false);
-  const activeMedia = featuredMedia.find((m) => m.id === activeId) ?? featuredMedia[0];
+  const gallery = useMediaGallery(featuredMedia);
 
   useEffect(() => {
     const io = new IntersectionObserver(
@@ -431,9 +397,7 @@ export default function KabsaHome() {
               nationales et formation : nous accompagnons chaque parcours, du loisir jusqu&apos;à la carrière
               professionnelle.
             </p>
-            <div className="featured featured--video">
-              <FeaturedScreen item={activeMedia} chosen={mediaChosen} />
-            </div>
+            <MediaScreen gallery={gallery} />
             <h3>Partagez votre vidéo avec KABSA</h3>
             <p>
               Vous êtes un sportif ? Envoyez-nous le lien de votre vidéo, nous la découvrirons. Pas
@@ -443,52 +407,7 @@ export default function KabsaHome() {
             <VideoForm />
           </div>
 
-          <div className="vlist">
-            <div className="col-label">Vidéos à la une</div>
-            {featuredMedia.map((m) => {
-              const isActive = m.id === activeMedia.id;
-              return (
-                <button
-                  type="button"
-                  className="vitem"
-                  key={m.id}
-                  aria-pressed={isActive}
-                  onClick={() => {
-                    setActiveId(m.id);
-                    setMediaChosen(true);
-                  }}
-                  style={{
-                    font: "inherit",
-                    textAlign: "left",
-                    width: "100%",
-                    ...(isActive && {
-                      background: "rgba(255,255,255,.15)",
-                      borderColor: "var(--orange-600)",
-                    }),
-                  }}
-                >
-                  <div className="vthumb" style={{ position: "relative", overflow: "hidden" }}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={m.thumb || m.src}
-                      alt=""
-                      loading="lazy"
-                      style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
-                    />
-                    {m.type !== "image" && (
-                      <span style={{ position: "relative", display: "flex" }}>
-                        <PlayIcon />
-                      </span>
-                    )}
-                  </div>
-                  <div>
-                    <div className="vt">{m.title}</div>
-                    <div className="vs">{m.kind}</div>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
+          <MediaList gallery={gallery} label="Vidéos à la une" />
         </div>
       </section>
 
