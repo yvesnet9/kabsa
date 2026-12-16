@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import PreinscriptionNotice from "./PreinscriptionNotice";
 
 const STAR =
   "M0,-10 L2.94,-4.05 L9.51,-3.09 L4.76,1.55 L5.88,8.09 L0,5 L-5.88,8.09 L-4.76,1.55 L-9.51,-3.09 L-2.94,-4.05 Z";
@@ -402,6 +403,7 @@ export default function KabsaHome() {
   return (
     <>
       <section className="hero" id="accueil">
+        <PreinscriptionNotice />
         <div className="wrap">
           <div className="rail">
             <div className="col-label">Services</div>
