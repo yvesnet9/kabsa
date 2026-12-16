@@ -9,7 +9,6 @@ const NAV = [
   ["Accueil", "/", null, 1],
   ["Qui sommes-nous ?", "/qui-sommes-nous", null, 1],
   ["Services", "/services", null, 1],
-  ["Infrastructures", "/infrastructures", null, 1],
   ["Sports ♀️♂️", "/sport", null, 1],
   ["Handisport ♿♀️♂️", "/handisport", "handi", 1],
   ["Sports enfants ♿🏃 ♀️♂️", "/sports-enfants", null, 1],
