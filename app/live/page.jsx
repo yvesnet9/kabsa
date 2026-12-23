@@ -2,27 +2,23 @@
 
 import { MediaList, MediaScreen, useMediaGallery } from "@/components/MediaGallery";
 
-// Écran principal tant qu'aucun live n'est en cours.
+// Lives précédents : vidéos déjà utilisées sur /sport/natation et /institutions/preparation-tournois.
+// La 1re (Natation) s'affiche par défaut dans l'écran principal.
 // Pour diffuser un live : { id: "live-en-cours", type: "youtube", src: "https://www.youtube.com/embed/ID", title: "…" }
-const currentLive = {
-  id: "aucun-live",
-  type: "placeholder",
-  title: "Aucun live en cours pour le moment",
-  text: "Prochain live à venir",
-};
-
-// Lives précédents : remplacer chaque placeholder par { type: "youtube", src, thumb, title, kind }
-// quand les liens seront fournis.
-const previousLives = [1, 2, 3, 4].map((n) => ({
-  id: `live-${n}`,
-  type: "placeholder",
-  title: `Live ${n} — Titre · date`,
-  text: "Rediffusion à venir",
-  kind: "Rediffusion à venir",
-}));
+const previousLives = [
+  { id: "natation", type: "video", src: "/videos/piscine.mp4", thumb: "/videos/piscine.jpg", title: "Natation", kind: "Vidéo" },
+  {
+    id: "omnisport",
+    type: "video",
+    src: "/videos/salle-omnisports.mp4",
+    thumb: "/videos/salle-omnisports.jpg",
+    title: "Omnisport",
+    kind: "Vidéo",
+  },
+];
 
 export default function LivePage() {
-  const gallery = useMediaGallery(previousLives, currentLive);
+  const gallery = useMediaGallery(previousLives);
 
   return (
     <section className="hero" id="live">
